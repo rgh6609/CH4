@@ -1,0 +1,43 @@
+﻿// BSGameModeBase.h
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/GameModeBase.h"
+#include "BSGameModeBase.generated.h"
+
+class ABSPlayerController;
+
+/**
+ *
+ */
+UCLASS()
+class CHATX_API ABSGameModeBase : public AGameModeBase
+{
+	GENERATED_BODY()
+
+public:
+	virtual void OnPostLogin(AController* NewPlayer) override;
+
+	FString GenerateSecretNumber();
+
+	bool IsGuessNumberString(const FString& InNumberString);
+
+	FString JudgeResult(const FString& InSecretNumberString, const FString& InGuessNumberString);
+	
+	virtual void BeginPlay() override;
+
+	void PrintChatMessageString(ABSPlayerController* InChattingPlayerController, const FString& InChatMessageString);
+
+	void IncreaseGuessCount(ABSPlayerController* InChattingPlayerController);
+
+	void ResetGame();
+
+	void JudgeGame(ABSPlayerController* InChattingPlayerController, int InStrikeCount);
+
+protected:
+	FString SecretNumberString;
+
+	TArray<TObjectPtr<ABSPlayerController>> AllPlayerControllers;
+
+};
